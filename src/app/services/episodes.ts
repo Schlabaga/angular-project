@@ -1,60 +1,78 @@
-// src/app/services/episodes.service.ts
-
 import { Injectable } from '@angular/core';
-
-// Interface pour bien typer tes données (recommandé !)
-export interface Episode {
-  id: number;
-  title: string;
-  description: string;
-  likes: number;
-  isLiked: boolean; // Pour l'état dans l'application
-}
+import { EpisodeModel } from '../models/episode.model';
 
 @Injectable({
-  // 'root' rend le service disponible dans toute l'application
   providedIn: 'root'
 })
 export class EpisodesService {
 
-  // Les données mockées pour l'exemple (remplace par un appel API si tu en as une)
-  private episodes: Episode[] = [
-    { id: 1, title: 'La Vague de Sormiou', description: 'Session mythique...', likes: 12, isLiked: false },
-    { id: 2, title: 'Le spot des Catalans', description: 'Un vent de folie !', likes: 25, isLiked: true },
-    { id: 3, title: 'Les Calanques d\'En-Vau', description: 'Un secret bien gardé.', likes: 8, isLiked: false }
+  private episodes: EpisodeModel[] = [
+    new EpisodeModel(
+      1,
+      'La guerre des étoiles',
+      '1977',
+      121,
+      8.6,
+      'Luke Skywalker se joint à un chevalier Jedi, un pilote arrogant, un Wookiee et à deux droïdes pour sauver la galaxie de l\'Empire, tout en essayant de sauver la princesse Léia du maléfique Dark Vador.',
+      'Georges Lucas',
+      'Mark Hamill',
+      'Harrison Ford',
+      'Carrie Fischer',
+      'images/episode4.png',
+      73,
+      4.3
+    ),
+    new EpisodeModel(
+      2,
+      'L\'empire contre attaque',
+      '1980',
+      124,
+      8.7,
+      'Après que les rebelles soient brutalement maîtrisés par l\'Empire sur la planète de glace Hoth, Luke Skywalker commence son entraînement de Jedi avec Yoda, tandis que ses amis sont poursuivis par Dark Vador.',
+      'Irvin Kershner',
+      'Mark Hamill',
+      'Harrison Ford',
+      'Carrie Fischer',
+      'images/episode5.png',
+      77,
+      4.8
+    ),
+    new EpisodeModel(
+      3,
+      'Le retour du Jedi',
+      '1983',
+      131,
+      8.3,
+      'Après une mission risquée qui a permis de sauver Han Solo des mains de Jabba le Hutt, les rebelles se rendent à Endor pour détruire une nouvelle Etoile de la mort, encore plus puissante. Pendant ce temps, Luke se bat pour aider Dark Vador à sortir du côté obscur sans tomber dans le piège de l\'Empereur.',
+      'Richard Marquand',
+      'Mark Hamill',
+      'Harrison Ford',
+      'Carrie Fischer',
+      'images/episode6.png',
+      71,
+      3.9
+    )
   ];
 
   constructor() { }
 
-  /**
-   * a. getAllEpisodes : Récupère tous les épisodes.
-   * On retourne une copie pour éviter la modification directe du tableau.
-   */
-  public getAllEpisodes(): Episode[] {
-    return [...this.episodes];
+  public getAllEpisodes(): EpisodeModel[] {
+    return this.episodes;
   }
 
-  /**
-   * b. getEpisodeById : Récupère un épisode par son ID.
-   */
-  public getEpisodeById(id: number): Episode | undefined {
+  public getEpisodeById(id: number): EpisodeModel | undefined {
     return this.episodes.find(e => e.id === id);
   }
 
-  /**
-   * c. likeEpisodeById : Ajoute/retire un "Like" à un épisode.
-   */
   public likeEpisodeById(id: number): void {
     const episode = this.getEpisodeById(id);
-
     if (episode) {
       if (episode.isLiked) {
-        episode.likes--;
+        episode.like--;
       } else {
-        episode.likes++;
+        episode.like++;
       }
       episode.isLiked = !episode.isLiked;
-      console.log(`Episode ${id} mis à jour. Likes: ${episode.likes}`);
     }
   }
 }

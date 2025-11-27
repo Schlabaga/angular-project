@@ -1,5 +1,5 @@
-import {Component, OnInit, Input} from '@angular/core';
-import {EpisodeModel} from "../models/episode.model"
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { EpisodeModel } from '../models/episode.model';
 
 @Component({
   selector: 'app-episode',
@@ -7,22 +7,12 @@ import {EpisodeModel} from "../models/episode.model"
   templateUrl: './episode.html',
   styleUrl: './episode.scss',
 })
-export class Episode implements OnInit {
-
+export class Episode {
   @Input() episode!: EpisodeModel;
-  buttonLabel!: string;
+  @Output() episodeLiked = new EventEmitter<number>();
 
-  ngOnInit(): void {
-    this.buttonLabel = 'Like';
-  }
-
-  onLike() {
-    if (this.buttonLabel == 'Like') {
-      this.episode.like++
-      this.buttonLabel = 'Unlike';
-    } else {
-      this.episode.like--
-      this.buttonLabel = 'Like';
-    }
+  onLike(): void {
+    // On notifie le parent avec l'ID de l'épisode
+    this.episodeLiked.emit(this.episode.id);
   }
 }

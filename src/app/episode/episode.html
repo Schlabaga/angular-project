@@ -1,4 +1,4 @@
-<div class="episode-card" [ngClass]="{liked: buttonLabel == 'Unlike'}">
+<div class="episode-card" [ngClass]="{liked: episode.isLiked}">
   <h2>{{ episode.title | titlecase }}</h2>
   <p>{{ episode.movieYear | date:'yyyy' }} . {{ episode.duration }} min . Note IMDb&nbsp;: {{ episode.noteIMDb | number }}/10
     @if(episode.userNote) {
@@ -9,5 +9,10 @@
   <p>{{ episode.synopsis }}</p>
   <p><strong>Réalisateur :</strong> {{ episode.director }}<br/>
     <strong>Acteurs :</strong> {{ episode.actor1 }}, {{ episode.actor2 }}, {{ episode.actor3 }}</p>
-  <p><button (click)="onLike()">{{buttonLabel}}</button>👍 {{ episode.like }}</p>
+  <p>
+    <button (click)="onLike()">
+      {{ episode.isLiked ? 'Unlike' : 'Like' }}
+    </button>
+    👍 {{ episode.like }}
+  </p>
 </div>

@@ -11,6 +11,7 @@ import { Episode } from './episode/episode';
 import { Header } from './header/header';
 import {UserNotePipe} from './shared/user-note.pipe';
 import { EpisodeList } from './episode-list/episode-list';
+import { LandingPage } from './landing-page/landing-page';
 
 @NgModule({
   declarations: [
@@ -18,7 +19,8 @@ import { EpisodeList } from './episode-list/episode-list';
     Episode,
     Header,
     UserNotePipe,
-    EpisodeList
+    EpisodeList,
+    LandingPage
   ],
   imports: [
     BrowserModule,

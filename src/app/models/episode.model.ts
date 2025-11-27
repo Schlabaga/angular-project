@@ -1,4 +1,5 @@
 export class EpisodeModel {
+  id: number;
   title: string;
   movieYear: string;
   duration: number;
@@ -11,9 +12,11 @@ export class EpisodeModel {
   afficheUrl: string;
   like: number;
   userNote?: number;
+  isLiked: boolean;
 
-  constructor(title: string, movieYear: string, duration: number, noteIMDb: number, synopsis: string, director: string, actor1: string, actor2: string, actor3: string, afficheUrl: string, like: number, userNote?: number) {
-    this.title = title
+  constructor(id: number, title: string, movieYear: string, duration: number, noteIMDb: number, synopsis: string, director: string, actor1: string, actor2: string, actor3: string, afficheUrl: string, like: number, userNote?: number, isLiked: boolean = false) {
+    this.id = id;
+    this.title = title;
     this.movieYear = movieYear;
     this.duration = duration;
     this.noteIMDb = noteIMDb;
@@ -25,5 +28,6 @@ export class EpisodeModel {
     this.afficheUrl = afficheUrl;
     this.like = like;
     this.userNote = userNote;
+    this.isLiked = isLiked;
   }
 }
