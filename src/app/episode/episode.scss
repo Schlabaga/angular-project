@@ -1,0 +1,53 @@
+.episode-card {
+  //box-sizing: border-box;
+  width: 300px;
+  min-height: 650px;
+  margin: 20px auto;
+  padding: 10px 30px;
+  box-shadow: lightgray 4px 4px 20px;
+}
+
+.episode-card img {
+  width: 100%;
+}
+
+.episode-card h2 {
+  margin-bottom: 0;
+  font-size: 16px;
+}
+
+.episode-card p {
+  font-weight: 300;
+  font-size: 10px;
+}
+
+.episode-card button {
+  background-color: transparent;
+  box-sizing: border-box;
+  padding: 5px 10px;
+  border: none;
+  box-shadow: lightgray 3px 3px 7px;
+  margin-right: 20px;
+  outline: none;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.episode-card button:active {
+  transform: translate(1px, 1px);
+  box-shadow: lightgray 0 0 5px;
+}
+
+.liked {
+  background-color: rgba(LightSteelBlue, 0.4);
+  /*color: MidnightBlue;*/
+}
+
+.liked button {
+  box-shadow: LightSteelBlue 3px 3px 7px;
+  color: MidnightBlue;
+}
+
+.liked button:active {
+  box-shadow: LightSteelBlue 0 0 5px;
+}

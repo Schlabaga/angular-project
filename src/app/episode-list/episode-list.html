@@ -1,0 +1,7 @@
+<div class="episode-list">
+  <app-episode
+    *ngFor="let episode of episodes"
+    [episode]="episode"
+    (episodeLiked)="handleLike($event)"
+  ></app-episode>
+</div>
